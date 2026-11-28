@@ -1,0 +1,133 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens (RGB channels so Tailwind opacity modifiers work). */
+@layer base {
+  :root {
+    --background: 248 250 252; /* #F8FAFC */
+    --surface: 255 255 255; /* #FFFFFF */
+    --surface-muted: 241 245 249;
+    --primary: 37 99 235; /* #2563EB */
+    --primary-hover: 29 78 216; /* #1D4ED8 */
+    --primary-soft: 219 234 254;
+    --fg: 15 23 42; /* #0F172A */
+    --fg-muted: 100 116 139; /* #64748B */
+    --border: 226 232 240; /* #E2E8F0 */
+    --success: 22 163 74; /* #16A34A */
+    --success-soft: 220 252 231;
+    --warning: 217 119 6; /* #D97706 */
+    --warning-soft: 254 243 199;
+    --danger: 220 38 38; /* #DC2626 */
+    --danger-soft: 254 226 226;
+    --info: 124 58 237;
+    --info-soft: 237 233 254;
+    --primary-fg: 29 78 216;
+    --success-fg: 21 128 61;
+    --warning-fg: 180 83 9;
+    --danger-fg: 185 28 28;
+    --info-fg: 109 40 217;
+    --chart-grid: 226 232 240;
+    --chart-1: 37 99 235;
+    --chart-2: 14 165 233;
+    --chart-3: 124 58 237;
+    --chart-4: 22 163 74;
+    --chart-5: 217 119 6;
+    --chart-6: 219 39 119;
+    --chart-7: 13 148 136;
+    --chart-8: 100 116 139;
+  }
+
+  .dark {
+    --background: 15 23 42; /* #0F172A */
+    --surface: 30 41 59; /* #1E293B */
+    --surface-muted: 39 52 73;
+    --primary: 59 130 246; /* #3B82F6 */
+    --primary-hover: 96 165 250;
+    --primary-soft: 30 58 138;
+    --fg: 248 250 252; /* #F8FAFC */
+    --fg-muted: 148 163 184; /* #94A3B8 */
+    --border: 51 65 85; /* #334155 */
+    --success: 34 197 94;
+    --success-soft: 20 83 45;
+    --warning: 245 158 11;
+    --warning-soft: 120 53 15;
+    --danger: 248 113 113;
+    --danger-soft: 127 29 29;
+    --info: 167 139 250;
+    --info-soft: 76 29 149;
+    --primary-fg: 147 197 253;
+    --success-fg: 134 239 172;
+    --warning-fg: 252 211 77;
+    --danger-fg: 252 165 165;
+    --info-fg: 196 181 253;
+    --chart-grid: 51 65 85;
+    --chart-1: 59 130 246;
+    --chart-2: 56 189 248;
+    --chart-3: 167 139 250;
+    --chart-4: 34 197 94;
+    --chart-5: 245 158 11;
+    --chart-6: 244 114 182;
+    --chart-7: 45 212 191;
+    --chart-8: 148 163 184;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply bg-background font-sans text-sm text-fg;
+    font-feature-settings: 'cv11', 'ss01';
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-primary/60 ring-offset-2 ring-offset-background;
+  }
+
+  ::selection {
+    @apply bg-primary/20;
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-card border border-border bg-surface shadow-card;
+  }
+  .text-page-title {
+    @apply text-2xl font-semibold tracking-tight text-fg;
+  }
+  .text-section {
+    @apply text-base font-semibold text-fg;
+  }
+  .text-label {
+    @apply text-xs font-medium uppercase tracking-wide text-fg-muted;
+  }
+  .text-meta {
+    @apply text-xs text-fg-muted;
+  }
+}
+
+@layer utilities {
+  .scrollbar-thin {
+    scrollbar-width: thin;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Recharts focus outline cleanup */
+.recharts-wrapper *:focus {
+  outline: none;
+}
